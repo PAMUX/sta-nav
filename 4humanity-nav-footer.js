@@ -45,11 +45,11 @@
     { key: "categories", label: "Categories",  icon: "grid" },
     { key: "dashboard",  label: "Impact",      icon: "chart" },
     { key: "mission",    label: "Mission",     icon: "target" },
-    { key: "optin",      label: "Opt In",      icon: "mail" }
+    { url: "/opt-in#contact", label: "Contact", icon: "message" }   // the contact form at the bottom of the Opt In page
   ];
 
   // The highlighted button at the right end of the menu.
-  var BUTTON = { key: "contact", label: "Connect" };
+  var BUTTON = { key: "optin", label: "Opt In" };
 
   // "Important Links" list in the footer. hash jumps to a section of the page.
   var FOOTER_LINKS = [
