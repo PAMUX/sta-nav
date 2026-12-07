@@ -145,7 +145,9 @@
     '.ar-mobile-nav{display:none}',
     /* footer */
     '.ar-footer{background:#000;color:#B7BDC8;padding:70px 0 0;font-size:14.5px;line-height:1.6;font-family:Inter,system-ui,sans-serif}',
-    '.ar-footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1.1fr 1.25fr;gap:40px}',
+    '.ar-footer-grid{display:grid;grid-template-columns:1.25fr .85fr 1.75fr 1.25fr;gap:40px}',
+    '.ar-f-svc ul{columns:2;column-gap:28px}',
+    '.ar-f-svc li{break-inside:avoid}',
     '.ar-f-logo{display:inline-block;margin-bottom:18px}',
     '.ar-f-logo .ar-logo-box{width:134px;height:90px}',
     '.ar-f-logo .ar-logo-box img{width:156px;height:156px;left:-11px;top:-29.5px}',
@@ -181,8 +183,8 @@
     '.ar-mobile-nav .ar-sub a{padding:10px 0 10px 16px;font-size:14px;color:#A9B0BC}',
     '.ar-mobile-nav a.ar-m-xmas{color:var(--ar-yellow)}',
     '.ar-mobile-nav .ar-btn{margin-top:24px;width:100%;border-bottom:0;padding:14px 26px;font-size:15px}}',
-    '@media (max-width:900px){:root{--ar-header-h:72px}.ar-header .ar-logo-box{width:90px;height:60px}.ar-header .ar-logo-box img{width:105px;height:105px;left:-7.3px;top:-19.7px}.ar-footer-grid{grid-template-columns:1fr 1fr}}',
-    '@media (max-width:640px){.ar-footer-grid{grid-template-columns:1fr}.ar-float-call{display:grid}}'
+    '@media (max-width:900px){:root{--ar-header-h:72px}.ar-header .ar-logo-box{width:90px;height:60px}.ar-header .ar-logo-box img{width:105px;height:105px;left:-7.3px;top:-19.7px}.ar-footer-grid{grid-template-columns:1fr 1fr}.ar-f-svc{grid-column:1/-1;order:3}}',
+    '@media (max-width:640px){.ar-footer-grid{grid-template-columns:1fr}.ar-f-svc ul{columns:1}.ar-float-call{display:grid}}'
   ].join('\n');
 
   /* ---------- icons ---------- */
@@ -252,7 +254,7 @@
      '<li>' + a(L.insurance, 'Expert Insurance Guidance') + '</li>', '<li>' + a(L.blog, 'Our Blog') + '</li>', '<li>' + a(L.locations, 'Service Areas') + '</li>',
      '<li>' + a(L.contact, 'Contact Us') + '</li>'].join('') +
     '</ul></div>' +
-    '<div><h4>Services</h4><ul>' + SERVICES.map(function (s) { return '<li>' + a(s[1], s[0]) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="ar-f-svc"><h4>Services</h4><ul>' + SERVICES.map(function (s) { return '<li>' + a(s[1], s[0]) + '</li>'; }).join('') + '</ul></div>' +
     '<div><h4>Contact Us</h4><ul class="ar-f-contact">' +
     '<li>' + icon('phone') + '<a href="tel:' + C.tel + '">' + C.phone + '</a></li>' +
     '<li>' + icon('mail') + '<a href="mailto:' + C.email + '">' + C.email + '</a></li>' +
