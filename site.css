@@ -350,6 +350,38 @@
 .arp .ar-reveal.ar-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.arp .ar-reveal{opacity:1;transform:none;transition:none}}
 
+/* Hero card carousel (Services) */
+.arp .ar-hero-grid.ar-hcar-grid{grid-template-columns:.95fr 1.15fr;gap:28px}
+.arp .ar-hcar{position:relative;min-width:0}
+.arp .ar-hcar-stage{position:relative;aspect-ratio:100/59}
+.arp .ar-hcar-card{position:absolute;left:50%;top:50%;width:84%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#1b2230;border:3px solid rgba(255,255,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:translate(-50%,-50%) scale(.5);opacity:0;z-index:0;transition:transform .7s cubic-bezier(.22,.8,.25,1),opacity .7s ease,border-color .7s ease,box-shadow .7s ease,filter .7s ease;text-decoration:none;color:#fff}
+.arp .ar-hcar-card img{width:100%;height:100%;object-fit:cover;display:block}
+.arp .ar-hcar-card[data-pos="0"]{transform:translate(-50%,-50%);opacity:1;z-index:3;border:4px solid #fff;box-shadow:0 0 0 1px rgba(242,107,29,.35),0 0 38px rgba(242,107,29,.55),0 24px 60px rgba(0,0,0,.5)}
+.arp .ar-hcar-card[data-pos="1"]{transform:translate(-50%,-50%) translateX(18%) scale(.8);opacity:1;z-index:2;filter:brightness(.72);border-color:rgba(242,107,29,.85);cursor:pointer}
+.arp .ar-hcar-card[data-pos="-1"]{transform:translate(-50%,-50%) translateX(-18%) scale(.8);opacity:1;z-index:2;filter:brightness(.72);border-color:rgba(242,107,29,.85);cursor:pointer}
+.arp .ar-hcar-card[data-pos="2"]{transform:translate(-50%,-50%) translateX(28%) scale(.66);opacity:.85;z-index:1;filter:brightness(.55);border-color:rgba(242,107,29,.6);cursor:pointer}
+.arp .ar-hcar-card[data-pos="-2"]{transform:translate(-50%,-50%) translateX(-28%) scale(.66);opacity:.85;z-index:1;filter:brightness(.55);border-color:rgba(242,107,29,.6);cursor:pointer}
+.arp .ar-hcar-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:46px 22px 20px;background:linear-gradient(180deg,rgba(242,107,29,0) 0%,rgba(226,96,22,.82) 45%,rgba(214,86,14,.96) 100%);transition:opacity .4s ease}
+.arp .ar-hcar-card:not([data-pos="0"]) .ar-hcar-cap{opacity:0}
+.arp .ar-hcar-ic{flex:none;width:46px;height:46px;display:grid;place-items:center;color:#fff}
+.arp .ar-hcar-ic svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.8}
+.arp .ar-hcar-txt{flex:1;min-width:0}
+.arp .ar-hcar-txt strong{display:block;font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(18px,1.7vw,24px);line-height:1.2;margin-bottom:4px}
+.arp .ar-hcar-txt span{display:block;font-size:14.5px;line-height:1.4;color:#FFF3EA}
+.arp .ar-hcar-go{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--o);display:grid;place-items:center;transition:transform .2s ease}
+.arp .ar-hcar-go svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4}
+.arp .ar-hcar-card[data-pos="0"]:hover .ar-hcar-go{transform:translateX(3px)}
+.arp .ar-hcar-nav{display:flex;justify-content:center;margin-top:16px}
+.arp .ar-hcar-btn{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.arp .ar-hcar-btn:hover,.arp .ar-hcar-btn:focus-visible{background:var(--o);border-color:var(--o)}
+.arp .ar-hcar-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6}
+.arp .ar-hcar-dots{display:flex;gap:7px}
+.arp .ar-hcar-dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:background .25s,width .25s}
+.arp .ar-hcar-dots button.on{background:var(--o);width:18px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.arp .ar-hcar-card{transition:opacity .3s ease}}
+@media (max-width:960px){.arp .ar-hero-grid.ar-hcar-grid{grid-template-columns:1fr;gap:36px}.arp .ar-hcar{max-width:640px;width:100%;margin:0 auto}}
+@media (max-width:640px){.arp .ar-hcar-card{width:80%}.arp .ar-hcar-cap{padding:34px 14px 14px;gap:10px}.arp .ar-hcar-ic{display:none}.arp .ar-hcar-txt span{font-size:13px}.arp .ar-hcar-go{width:38px;height:38px}.arp .ar-hcar-card[data-pos="1"]{transform:translate(-50%,-50%) translateX(18%) scale(.8)}.arp .ar-hcar-card[data-pos="-1"]{transform:translate(-50%,-50%) translateX(-18%) scale(.8)}.arp .ar-hcar-card[data-pos="2"],.arp .ar-hcar-card[data-pos="-2"]{opacity:0}}
+
 /* Responsive */
 @media (max-width:1100px){
   .arp .ar-g4,.arp .ar-steps{grid-template-columns:repeat(2,1fr)}
