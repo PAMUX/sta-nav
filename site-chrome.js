@@ -29,22 +29,21 @@
     email: 'Austin@serveawesome.com',
     address: '1331 Dodgeton Dr, Frisco, TX 75033',
     hours: ['Mon to Sat: 7:00 AM to 7:00 PM', 'Sunday: Closed'],
-    logo: 'https://files.leadconnectorhq.com/file/6b16633ed8764cb089c582c8/logo-awesome-roofing.webp', // GHL media URL of logo-awesome-roofing.webp
+    logo: 'https://files.leadconnectorhq.com/file/6b16633ed8764cb089c582c8/logo-awesome-roofing.webp',
     shuttersUrl: '/#christmas-shutters',
     showShutters: true,
-    cssUrl: null,             // defaults to site.css next to this file
-    trailingSlash: false,     // GHL serves /services/roof-repair (no trailing slash); true adds the slash back
-    // Lead forms. Use ONE of these:
-    // formEmbedUrl: GHL form "AR - Inspection Request (inner pages)". Set '' to use the built-in form instead.
-    formEmbedUrl: 'https://staai.scalethroughautomation.io/widget/form/4J4ay834pDJDJ5djmUq2', // replaces every inspection form with the GHL form
-    formEndpoint: '',         // or a GHL inbound webhook URL: forms POST their fields as JSON
-    thankYouUrl: '',          // optional page to send people to after a successful submit
+    cssUrl: null,
+    trailingSlash: false,
+    formEmbedUrl: 'https://staai.scalethroughautomation.io/widget/form/4J4ay834pDJDJ5djmUq2',
+    formEndpoint: '',
+    thankYouUrl: '',
     socials: {
       facebook: 'https://www.facebook.com/profile.php?id=61573180277352',
       instagram: 'https://www.instagram.com/awesomeroofingtx/',
       nextdoor: 'https://nextdoor.com/pages/awesome-roofing-frisco-tx/'
     }
   };
+
   var C = Object.assign({}, DEFAULTS, window.AR_CHROME_CONFIG || {});
 
   var SERVICES = [
@@ -67,37 +66,103 @@
     ['Fences', '/services/fences/'],
     ['Fence Staining', '/services/fence-stain/']
   ];
+
+  // NORTH TEXAS SERVICE AREAS ONLY
+  // Removed: Andrews, Houston Metro, Lubbock, Midland, Monahans, Odessa.
   var LOCATIONS = [
-    ['Allen', 'allen-tx'], ['Andrews', 'andrews-tx'], ['Arlington', 'arlington-tx'], ['Benbrook', 'benbrook-tx'],
-    ['Burleson', 'burleson-tx'], ['Carrollton', 'carrollton-tx'], ['Cedar Hill', 'cedar-hill-tx'], ['Colleyville', 'colleyville-tx'],
-    ['Coppell', 'coppell-tx'], ['Dallas', 'dallas-tx'], ['DeSoto', 'desoto-tx'], ['Duncanville', 'duncanville-tx'],
-    ["Farmer's Branch", 'farmers-branch-tx'], ['Flower Mound', 'flower-mound-tx'], ['Fort Worth', 'fort-worth-tx'], ['Frisco', 'frisco-tx'],
-    ['Garland', 'garland-tx'], ['Grand Prairie', 'grand-prairie-tx'], ['Grapevine', 'grapevine-tx'], ['Haltom City', 'haltom-city-tx'],
-    ['Houston Metro', 'houston-metro-tx'], ['Hurst', 'hurst-tx'], ['Irving', 'irving-tx'], ['Keller', 'keller-tx'],
-    ['Lancaster', 'lancaster-tx'], ['Lewisville', 'lewisville-tx'], ['Lubbock', 'lubbock-tx'], ['Mansfield', 'mansfield-tx'],
-    ['Mesquite', 'mesquite-tx'], ['Midland', 'midland-tx'], ['Monahans', 'monahans-tx'], ['North Richland Hills', 'north-richland-hills-tx'],
-    ['Odessa', 'odessa-tx'], ['Plano', 'plano-tx'], ['Richardson', 'richardson-tx'], ['Rockwall', 'rockwall-tx'],
-    ['The Colony', 'the-colony-tx'], ['University Park', 'university-park-tx'], ['Watauga', 'watauga-tx']
+    ['Allen', 'allen-tx'],
+    ['Arlington', 'arlington-tx'],
+    ['Benbrook', 'benbrook-tx'],
+    ['Burleson', 'burleson-tx'],
+    ['Carrollton', 'carrollton-tx'],
+    ['Cedar Hill', 'cedar-hill-tx'],
+    ['Colleyville', 'colleyville-tx'],
+    ['Coppell', 'coppell-tx'],
+    ['Dallas', 'dallas-tx'],
+    ['DeSoto', 'desoto-tx'],
+    ['Duncanville', 'duncanville-tx'],
+    ["Farmer's Branch", 'farmers-branch-tx'],
+    ['Flower Mound', 'flower-mound-tx'],
+    ['Fort Worth', 'fort-worth-tx'],
+    ['Frisco', 'frisco-tx'],
+    ['Garland', 'garland-tx'],
+    ['Grand Prairie', 'grand-prairie-tx'],
+    ['Grapevine', 'grapevine-tx'],
+    ['Haltom City', 'haltom-city-tx'],
+    ['Hurst', 'hurst-tx'],
+    ['Irving', 'irving-tx'],
+    ['Keller', 'keller-tx'],
+    ['Lancaster', 'lancaster-tx'],
+    ['Lewisville', 'lewisville-tx'],
+    ['Mansfield', 'mansfield-tx'],
+    ['Mesquite', 'mesquite-tx'],
+    ['North Richland Hills', 'north-richland-hills-tx'],
+    ['Plano', 'plano-tx'],
+    ['Richardson', 'richardson-tx'],
+    ['Rockwall', 'rockwall-tx'],
+    ['The Colony', 'the-colony-tx'],
+    ['University Park', 'university-park-tx'],
+    ['Watauga', 'watauga-tx']
   ];
+
   var L = Object.assign({
-    home: '/', services: '/services/', giveBack: '/10-back-program/', insurance: '/expert-insurance-guidance/',
-    blog: '/blogs/', locations: '/locations/', contact: '/contact-us/', inspection: '/contact-us/',
-    privacy: '#', terms: '#'
+    home: '/',
+    services: '/services/',
+    giveBack: '/10-back-program/',
+    insurance: '/expert-insurance-guidance/',
+    blog: '/blogs/',
+    locations: '/locations/',
+    contact: '/contact-us/',
+    inspection: '/contact-us/',
+    privacy: '#',
+    terms: '#'
   }, C.links || {});
-  window.AR_SITE = { services: SERVICES, locations: LOCATIONS, links: L, config: C };
+
+  window.AR_SITE = {
+    services: SERVICES,
+    locations: LOCATIONS,
+    links: L,
+    config: C
+  };
 
   /* ---------- where this file lives (for site.css) ---------- */
-  var me = document.currentScript || (function () { var s = document.getElementsByTagName('script'); for (var i = s.length - 1; i >= 0; i--) if (/site-chrome(\.min)?\.js/.test(s[i].src)) return s[i]; return null; })();
-  var BASE = me && me.src ? me.src.replace(/[^\/?#]*([?#].*)?$/, '') : '';
+  var me = document.currentScript || (function () {
+    var s = document.getElementsByTagName('script');
+    for (var i = s.length - 1; i >= 0; i--) {
+      if (/site-chrome(\.min)?\.js/.test(s[i].src)) return s[i];
+    }
+    return null;
+  })();
+
+  var BASE = me && me.src
+    ? me.src.replace(/[^\/?#]*([?#].*)?$/, '')
+    : '';
 
   /* ---------- fonts + page css ---------- */
-  function addLink(href, rel, cross) { var l = document.createElement('link'); l.rel = rel; l.href = href; if (cross) l.crossOrigin = ''; document.head.appendChild(l); return l; }
+  function addLink(href, rel, cross) {
+    var l = document.createElement('link');
+    l.rel = rel;
+    l.href = href;
+    if (cross) l.crossOrigin = '';
+    document.head.appendChild(l);
+    return l;
+  }
+
   if (!document.querySelector('link[href*="family=Bungee"]')) {
     addLink('https://fonts.gstatic.com', 'preconnect', true);
-    addLink('https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap', 'stylesheet');
+    addLink(
+      'https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap',
+      'stylesheet'
+    );
   }
+
   var cssHref = C.cssUrl || (BASE ? BASE + 'site.css' : '');
-  if (cssHref && !document.querySelector('link[data-ar-site-css]') && !document.querySelector('link[href$="site.css"]')) {
+
+  if (
+    cssHref &&
+    !document.querySelector('link[data-ar-site-css]') &&
+    !document.querySelector('link[href$="site.css"]')
+  ) {
     addLink(cssHref, 'stylesheet').setAttribute('data-ar-site-css', '');
   }
 
@@ -112,6 +177,7 @@
     '.ar-chrome .ar-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s;background:var(--ar-orange);color:#fff;box-shadow:0 8px 20px rgba(242,107,29,.32)}',
     '.ar-chrome .ar-btn:hover{background:var(--ar-orange-dark);transform:translateY(-2px)}',
     '.ar-chrome .ar-btn .ar-icon{width:18px;height:18px}',
+
     /* header */
     '#ar-site-header{position:sticky;top:0;z-index:1000}',
     '.ar-header{background:#000;border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .2s;font-family:Inter,system-ui,sans-serif}',
@@ -143,6 +209,7 @@
     '.ar-burger{display:none;width:44px;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;cursor:pointer;align-items:center;justify-content:center}',
     '.ar-burger .ar-icon{width:24px;height:24px;color:#fff}',
     '.ar-mobile-nav{display:none}',
+
     /* footer */
     '.ar-footer{background:#000;color:#B7BDC8;padding:70px 0 0;font-size:14.5px;line-height:1.6;font-family:Inter,system-ui,sans-serif}',
     '.ar-footer-grid{display:grid;grid-template-columns:1.25fr .85fr 1.75fr 1.25fr;gap:40px}',
@@ -171,6 +238,7 @@
     '.ar-f-bottom nav{display:flex;gap:20px}',
     '.ar-float-call{display:none;position:fixed;left:16px;bottom:16px;z-index:999;width:58px;height:58px;border-radius:50%;background:var(--ar-orange);color:#fff;place-items:center;box-shadow:0 10px 24px rgba(242,107,29,.45)}',
     '.ar-float-call .ar-icon{width:26px;height:26px}',
+
     /* responsive */
     '@media (max-width:1240px){.ar-nav{gap:16px}.ar-nav>a,.ar-dd-toggle{font-size:14px}.ar-header-cta .ar-num{display:none}}',
     '@media (max-width:1100px){.ar-nav,.ar-header-cta{display:none!important}.ar-burger{display:flex}',
@@ -199,16 +267,30 @@
     '<symbol id="ar-i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>' +
     '<symbol id="ar-i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>' +
     '</defs></svg>';
-  function icon(n) { return '<svg class="ar-icon" aria-hidden="true"><use href="#ar-i-' + n + '"/></svg>'; }
-  function esc(s) { return String(s).replace(/&(?!amp;|#)/g, '&amp;').replace(/</g, '&lt;'); }
+
+  function icon(n) {
+    return '<svg class="ar-icon" aria-hidden="true"><use href="#ar-i-' + n + '"/></svg>';
+  }
+
+  function esc(s) {
+    return String(s).replace(/&(?!amp;|#)/g, '&amp;').replace(/</g, '&lt;');
+  }
+
   function logo(cls) {
     return '<a href="' + L.home + '" class="' + cls + '" aria-label="Awesome Roofing home">' +
       '<span class="ar-logo-box"><img src="' + C.logo + '" alt="Awesome Roofing logo" width="122" height="122" onerror="this.closest(\'a\').classList.add(\'ar-fallback\')"></span>' +
       '<span class="ar-logo-text">Awesome <b>Roofing</b></span></a>';
   }
-  function a(href, text, cls) { return '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(text) + '</a>'; }
-  function locHref(l) { return L.locations + l[1] + '/'; }
 
+  function a(href, text, cls) {
+    return '<a href="' + href + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(text) + '</a>';
+  }
+
+  function locHref(l) {
+    return L.locations + l[1] + '/';
+  }
+
+  /* ---------- header markup ---------- */
   var HEADER =
     '<header class="ar-header ar-chrome" id="ar-header"><div class="ar-container">' + logo('ar-logo') +
     '<nav class="ar-nav" aria-label="Main">' +
@@ -238,10 +320,16 @@
     '<a href="tel:' + C.tel + '" class="ar-btn">' + icon('phone') + 'Call ' + C.phone + '</a>' +
     '</nav>';
 
+  /* ---------- footer markup ---------- */
   var FB = '<svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.6 10 6.3V8H8v3h2v11h4V11h2.7l.3-3Z"/></svg>';
-  var IG = '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.4 16 1.3C14.4 1.2 9.6 1.2 8 1.3 6.3 1.4 5 1.7 3.8 2.9S2.2 5.5 2.1 7.1C2 8.8 2 13.6 2.1 15.2c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8.1Zm-2.1 9.9a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.2 3.2 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.2 3.8c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg>';
+
+  var IG = '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.4 16 1.3C14.4 1.2 9.6 1.2 8 1.3 6.3 1.4 5 1.7 3.8 2.9S2.2 5.5 2.1 7.1C2 8.8 2 13.6 2.1 15.2c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8.1Zm-2.1 9.9a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.2 3.2 0 0 1 4.4 17c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.2 3.8c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 2.6.4 5.7s.1 4.4-.4 5.7Z"/></svg>';
+
   var ND = '<svg viewBox="0 0 24 24"><path d="M12 2.5 2 10h3v11.5h5V15h4v6.5h5V10h3Z"/></svg>';
-  function ext(href, label, svg) { return '<a href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + svg + '</a>'; }
+
+  function ext(href, label, svg) {
+    return '<a href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '">' + svg + '</a>';
+  }
 
   var FOOTER =
     '<footer class="ar-footer ar-chrome"><div class="ar-container"><div class="ar-footer-grid">' +
@@ -276,9 +364,14 @@
 
   function initAccordions(root) {
     root.querySelectorAll('.ar-acc').forEach(function (acc) {
-      if (acc.__ar) return; acc.__ar = 1;
-      var btn = acc.querySelector('.ar-acc-q'), panel = acc.querySelector('.ar-acc-a');
+      if (acc.__ar) return;
+      acc.__ar = 1;
+
+      var btn = acc.querySelector('.ar-acc-q');
+      var panel = acc.querySelector('.ar-acc-a');
+
       if (!btn || !panel) return;
+
       btn.addEventListener('click', function () {
         var open = acc.classList.toggle('ar-open');
         btn.setAttribute('aria-expanded', open);
@@ -289,94 +382,224 @@
 
   function initReveal(root) {
     var els = root.querySelectorAll('.ar-reveal');
-    if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('ar-in'); }); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ar-in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+
+    if (!('IntersectionObserver' in window) || reduce) {
+      els.forEach(function (e) { e.classList.add('ar-in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('ar-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+
     els.forEach(function (e) { io.observe(e); });
   }
 
   function initVideos(root) {
     root.querySelectorAll('.ar-vid').forEach(function (box) {
-      var btn = box.querySelector('.ar-vid-play'), v = box.querySelector('video');
-      if (!btn || !v || box.__ar) return; box.__ar = 1;
+      var btn = box.querySelector('.ar-vid-play');
+      var v = box.querySelector('video');
+
+      if (!btn || !v || box.__ar) return;
+      box.__ar = 1;
+
       btn.addEventListener('click', function () {
-        v.muted = false; v.controls = true;
-        var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.play(); });
+        v.muted = false;
+        v.controls = true;
+
+        var p = v.play();
+        if (p && p.catch) {
+          p.catch(function () {
+            v.muted = true;
+            v.play();
+          });
+        }
       });
-      v.addEventListener('play', function () { box.classList.add('ar-playing'); });
+
+      v.addEventListener('play', function () {
+        box.classList.add('ar-playing');
+      });
     });
   }
 
   function initCarousels(root) {
     root.querySelectorAll('.ar-carousel').forEach(function (c) {
-      if (c.__ar) return; c.__ar = 1;
-      var track = c.querySelector('.ar-car-track'); if (!track) return;
+      if (c.__ar) return;
+      c.__ar = 1;
+
+      var track = c.querySelector('.ar-car-track');
+      if (!track) return;
+
       c.querySelectorAll('[data-ar-dir]').forEach(function (b) {
-        b.addEventListener('click', function () { track.scrollBy({ left: Number(b.getAttribute('data-ar-dir')) * track.clientWidth * .9, behavior: reduce ? 'auto' : 'smooth' }); });
+        b.addEventListener('click', function () {
+          track.scrollBy({
+            left: Number(b.getAttribute('data-ar-dir')) * track.clientWidth * .9,
+            behavior: reduce ? 'auto' : 'smooth'
+          });
+        });
       });
     });
   }
 
-  /** Send a lead to the configured endpoint. Returns a Promise. Used by every inspection form (home page too). */
+  /** Send a lead to the configured endpoint. Returns a Promise. */
   function submitLead(data) {
-    data = Object.assign({ page: location.href, source: 'awesomeroofing.net website' }, data);
+    data = Object.assign({
+      page: location.href,
+      source: 'awesomeroofing.net website'
+    }, data);
+
     if (!C.formEndpoint) {
-      if (window.console) console.warn('[Awesome Roofing] No formEndpoint/formEmbedUrl set in AR_CHROME_CONFIG; lead not sent.', data);
+      if (window.console) {
+        console.warn(
+          '[Awesome Roofing] No formEndpoint/formEmbedUrl set in AR_CHROME_CONFIG; lead not sent.',
+          data
+        );
+      }
       return Promise.reject(new Error('no endpoint'));
     }
-    return fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+
+    return fetch(C.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r;
+    });
   }
+
   window.AR_SUBMIT_LEAD = submitLead;
 
-  /** GHL inline form embed (same markup as GHL's Integrate > Embed code); form_embed.js sizes the frame to the form. */
+  /** GHL inline form embed. */
   function ghlFormFrame(url, title) {
     var id = (url.match(/\/form\/([^/?#]+)/) || [])[1] || 'form';
+
     var f = document.createElement('iframe');
-    f.src = url; f.title = title; f.id = 'inline-' + id;
+    f.src = url;
+    f.title = title;
+    f.id = 'inline-' + id;
+
     f.style.cssText = 'width:100%;height:760px;border:none;border-radius:10px;display:block';
-    var a = { layout: "{'id':'INLINE'}", 'trigger-type': 'alwaysShow', 'trigger-value': '', 'activation-type': 'alwaysActivated',
-      'activation-value': '', 'deactivation-type': 'neverDeactivate', 'deactivation-value': '', 'form-name': title,
-      height: '760', 'layout-iframe-id': 'inline-' + id, 'form-id': id };
-    Object.keys(a).forEach(function (k) { f.setAttribute('data-' + k, a[k]); });
+
+    var attrs = {
+      layout: "{'id':'INLINE'}",
+      'trigger-type': 'alwaysShow',
+      'trigger-value': '',
+      'activation-type': 'alwaysActivated',
+      'activation-value': '',
+      'deactivation-type': 'neverDeactivate',
+      'deactivation-value': '',
+      'form-name': title,
+      height: '760',
+      'layout-iframe-id': 'inline-' + id,
+      'form-id': id
+    };
+
+    Object.keys(attrs).forEach(function (k) {
+      f.setAttribute('data-' + k, attrs[k]);
+    });
+
     if (!document.querySelector('script[data-ar-form-embed]')) {
       var s = document.createElement('script');
-      s.src = url.replace(/^(https?:\/\/[^/]+).*$/, '$1') + '/js/form_embed.js'; s.async = true;
-      s.setAttribute('data-ar-form-embed', '1'); document.body.appendChild(s);
+      s.src = url.replace(/^(https?:\/\/[^/]+).*$/, '$1') + '/js/form_embed.js';
+      s.async = true;
+      s.setAttribute('data-ar-form-embed', '1');
+      document.body.appendChild(s);
     }
+
     return f;
   }
+
   window.AR_GHL_FORM = ghlFormFrame;
 
   function initForms(root) {
     root.querySelectorAll('form.ar-lead-form').forEach(function (form) {
-      if (form.__ar) return; form.__ar = 1;
+      if (form.__ar) return;
+      form.__ar = 1;
+
       var card = form.closest('.ar-form-card') || form.parentNode;
+
       if (C.formEmbedUrl) {
-        // keep the card's heading and hint, swap the fields for the GHL form (its own 16px padding is pulled into the card's)
-        var wrap = document.createElement('div'); wrap.className = 'ar-ghl-form'; wrap.style.margin = '0 -16px -16px';
+        var wrap = document.createElement('div');
+        wrap.className = 'ar-ghl-form';
+        wrap.style.margin = '0 -16px -16px';
+
         Array.prototype.slice.call(form.children).forEach(function (n) {
-          if (n.matches('h3,.ar-hint')) { n.style.padding = '0 16px'; if (n.matches('.ar-hint')) n.style.marginBottom = '4px'; wrap.appendChild(n); }
+          if (n.matches('h3,.ar-hint')) {
+            n.style.padding = '0 16px';
+            if (n.matches('.ar-hint')) n.style.marginBottom = '4px';
+            wrap.appendChild(n);
+          }
         });
-        wrap.appendChild(ghlFormFrame(C.formEmbedUrl, 'Request a $0 inspection')); form.replaceWith(wrap); return;
+
+        wrap.appendChild(ghlFormFrame(C.formEmbedUrl, 'Request a $0 inspection'));
+        form.replaceWith(wrap);
+        return;
       }
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+
         var ok = true;
+
         form.querySelectorAll('[required]').forEach(function (el) {
-          var bad = !String(el.value || '').trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
-          var fld = el.closest('.ar-field'); if (fld) fld.classList.toggle('ar-err', bad);
+          var bad = !String(el.value || '').trim() ||
+            (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+
+          var fld = el.closest('.ar-field');
+          if (fld) fld.classList.toggle('ar-err', bad);
           if (bad) ok = false;
         });
-        if (!ok) { var first = form.querySelector('.ar-err input,.ar-err select,.ar-err textarea'); if (first) first.focus(); return; }
-        var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
-        var btn = form.querySelector('[type=submit]'); if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.innerHTML); btn.textContent = 'Sending...'; }
-        function done() { if (C.thankYouUrl) { location.href = C.thankYouUrl; return; } card.classList.add('ar-sent'); }
-        function fail() {
-          if (btn) { btn.disabled = false; btn.innerHTML = btn.getAttribute('data-label'); }
-          var n = form.querySelector('.ar-form-error');
-          if (!n) { n = document.createElement('p'); n.className = 'ar-form-error'; form.appendChild(n); }
-          n.innerHTML = 'Sorry, that did not go through. Please call us at <a href="tel:' + C.tel + '">' + C.phone + '</a>.';
+
+        if (!ok) {
+          var first = form.querySelector('.ar-err input,.ar-err select,.ar-err textarea');
+          if (first) first.focus();
+          return;
         }
+
+        var data = {};
+        new FormData(form).forEach(function (v, k) {
+          data[k] = v;
+        });
+
+        var btn = form.querySelector('[type=submit]');
+        if (btn) {
+          btn.disabled = true;
+          btn.setAttribute('data-label', btn.innerHTML);
+          btn.textContent = 'Sending...';
+        }
+
+        function done() {
+          if (C.thankYouUrl) {
+            location.href = C.thankYouUrl;
+            return;
+          }
+          card.classList.add('ar-sent');
+        }
+
+        function fail() {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = btn.getAttribute('data-label');
+          }
+
+          var n = form.querySelector('.ar-form-error');
+
+          if (!n) {
+            n = document.createElement('p');
+            n.className = 'ar-form-error';
+            form.appendChild(n);
+          }
+
+          n.innerHTML = 'Sorry, that did not go through. Please call us at <a href="tel:' +
+            C.tel + '">' + C.phone + '</a>.';
+        }
+
         submitLead(data).then(done, fail);
       });
     });
@@ -384,59 +607,108 @@
 
   function initPage(root) {
     root = root || document;
-    initAccordions(root); initReveal(root); initVideos(root); initCarousels(root); initForms(root);
+    initAccordions(root);
+    initReveal(root);
+    initVideos(root);
+    initCarousels(root);
+    initForms(root);
   }
+
   window.AR_INIT_PAGE = initPage;
 
   /* ---------- mount ---------- */
   function mount() {
-    var st = document.createElement('style'); st.id = 'ar-chrome-css'; st.textContent = CSS;
+    var st = document.createElement('style');
+    st.id = 'ar-chrome-css';
+    st.textContent = CSS;
     document.head.appendChild(st);
 
-    var spriteWrap = document.createElement('div'); spriteWrap.innerHTML = SPRITE;
+    var spriteWrap = document.createElement('div');
+    spriteWrap.innerHTML = SPRITE;
     document.body.insertBefore(spriteWrap.firstChild, document.body.firstChild);
 
     var hSlot = document.getElementById('ar-site-header');
-    if (!hSlot) { hSlot = document.createElement('div'); hSlot.id = 'ar-site-header'; document.body.insertBefore(hSlot, document.body.firstChild.nextSibling); }
+
+    if (!hSlot) {
+      hSlot = document.createElement('div');
+      hSlot.id = 'ar-site-header';
+      document.body.insertBefore(hSlot, document.body.firstChild.nextSibling);
+    }
+
     hSlot.innerHTML = HEADER;
 
     var fSlot = document.getElementById('ar-site-footer');
-    if (!fSlot) { fSlot = document.createElement('div'); fSlot.id = 'ar-site-footer'; document.body.appendChild(fSlot); }
+
+    if (!fSlot) {
+      fSlot = document.createElement('div');
+      fSlot.id = 'ar-site-footer';
+      document.body.appendChild(fSlot);
+    }
+
     fSlot.innerHTML = FOOTER;
 
-    // GHL serves pages without a trailing slash: trailingSlash:false drops it from the site's own links
-    if (C.trailingSlash === false) [hSlot, fSlot].forEach(function (slot) {
-      slot.querySelectorAll('a[href^="/"]').forEach(function (x) {
-        var h = x.getAttribute('href'), m = h.match(/^(\/[^?#]*?)\/+([?#].*)?$/);
-        if (m && m[1]) x.setAttribute('href', m[1] + (m[2] || ''));
+    // GHL serves pages without a trailing slash.
+    if (C.trailingSlash === false) {
+      [hSlot, fSlot].forEach(function (slot) {
+        slot.querySelectorAll('a[href^="/"]').forEach(function (x) {
+          var h = x.getAttribute('href');
+          var m = h.match(/^(\/[^?#]*?)\/+([?#].*)?$/);
+
+          if (m && m[1]) {
+            x.setAttribute('href', m[1] + (m[2] || ''));
+          }
+        });
       });
-    });
+    }
 
     // Active nav item
     var path = (location.pathname.replace(/\/+$/, '') || '') + '/';
+
     document.querySelectorAll('#ar-header [data-ar-match]').forEach(function (el) {
       var m = el.getAttribute('data-ar-match');
-      if (m === '/' ? path === '/' : path.indexOf(m) === 0) el.classList.add('ar-active');
+
+      if (m === '/' ? path === '/' : path.indexOf(m) === 0) {
+        el.classList.add('ar-active');
+      }
     });
 
     var header = document.getElementById('ar-header');
-    window.addEventListener('scroll', function () { header.classList.toggle('ar-scrolled', window.scrollY > 10); }, { passive: true });
 
-    var burger = document.getElementById('ar-burger'), mnav = document.getElementById('ar-mobile-nav');
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('ar-scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    var burger = document.getElementById('ar-burger');
+    var mnav = document.getElementById('ar-mobile-nav');
+
     function setMenu(open) {
       mnav.classList.toggle('ar-open', open);
       burger.setAttribute('aria-expanded', open);
       burger.querySelector('use').setAttribute('href', open ? '#ar-i-x' : '#ar-i-menu');
       document.body.style.overflow = open ? 'hidden' : '';
     }
-    burger.addEventListener('click', function () { setMenu(!mnav.classList.contains('ar-open')); });
-    mnav.querySelectorAll('a').forEach(function (x) { x.addEventListener('click', function () { setMenu(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+    burger.addEventListener('click', function () {
+      setMenu(!mnav.classList.contains('ar-open'));
+    });
+
+    mnav.querySelectorAll('a').forEach(function (x) {
+      x.addEventListener('click', function () {
+        setMenu(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
 
     initPage(document);
     document.dispatchEvent(new CustomEvent('ar:chrome-ready'));
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
 })();
